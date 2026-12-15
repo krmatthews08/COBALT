@@ -36,7 +36,6 @@ assembly/          Genome assembly and BLAST mapping
   blast/
     blast.sh           blastn of VSGs and telomere repeats, and blastn-short of VSGs, against the assembly
     sort_blast_hits.py Keep the best hit (highest bit score) per query
-mosaic_code/       Putative VSG mosaic detection and circos plots
 code/              Manuscript figure scripts
 ```
 
@@ -80,43 +79,7 @@ To keep only the top hit per query:
 python assembly/blast/sort_blast_hits.py blast/out/vsgs_blast.txt > blast/out/vsgs_blast_best.txt
 ```
 
-### 3. Mosaic detection (`mosaic_code/`)
-
-`mosaics_*.R` classify VSG transcripts from four datasets as gold transcripts, full hits or putative mosaics,
-based on the BLAST hits of each transcript. The datasets are selected by sample-name prefix in the TPM table:
-cow (`9`), wild-type mouse (`WT`), BRCA mouse (`B`) and RAD mouse (`R`). `circos_*.R` then draw circos plots
-of the putative mosaics' hits across the assembly.
-
-There are two variants of each script. Set the parameters at the top of the script before running.
-
-| | `*_standard.R` | `*_small.R` |
-|---|---|---|
-| BLAST input | `vsgs_blast.txt` (`blastn`) | mosaics: `vsgs_blast_short_filtered.txt` (`blastn-short`); circos: `vsgs_blast.txt` |
-| Assembly hits kept | haplotype 2 only | mosaics: all hits in the input; circos: all haplotypes |
-| Circos chromosomes | haplotype 2 only | all (haplotype 1 included) |
-| Extra parameter | `min_aln_length` (default 0, meaning no filter) | none |
-| Extra analysis | counts of mosaics with 2 and >2 loci, partial and no-hit categories, `summary.png` | query coverage of each putative mosaic, `_putative_coverage_details.csv` |
-| Output directory | `mosaic_work/standard_blast[_<min_aln_length>]` | `mosaic_work/small_blast` |
-
-Thresholds used by `mosaics_*.R` (set in the code, not parameters):
-
-- Gold transcripts: read depth >= 100x (reads x 150 bp / transcript length) in at least 2 samples of the dataset.
-- Good hits: BLAST identity >= 99%.
-- Full hits: identity >= 99% and alignment >= 99% of the transcript length.
-- Putative mosaics: more than one non-overlapping good hit on the assembly. The standard variant also requires
-  fewer than 200 non-overlapping hits.
-- Dominant clusters for the TPM table: any sample above 100,000 TPM.
-
-For the standard variant, `min_aln_length` was run at 0 and at 100 (alignment length >= 100 bp). Set it to 100 to
-reproduce the second run, which writes to `standard_blast_100`. Keep the value the same in `mosaics_standard.R` and
-`circos_standard.R`, because the circos script reads the CSVs the mosaic script wrote to that directory.
-
-Outputs include `<dataset>_gold_transcripts.csv`, `_full_hits.csv`, `_putative_mosaics.csv`, scatter and box plots,
-`mosaic_analysis_report.txt`, `summary_statistics.csv`, and circos plots in `circos_plots/` (PNG, PDF and synteny CSVs).
-
-Run the `mosaics_*.R` script before its matching `circos_*.R` script.
-
-### 4. Figures (`code/`)
+### 3. Figures (`code/`)
 
 | Script | Content |
 |---|---|
