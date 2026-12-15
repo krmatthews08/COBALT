@@ -81,10 +81,10 @@ python assembly/blast/sort_blast_hits.py blast/out/vsgs_blast.txt > blast/out/vs
 
 ### 3. Figures (`code/`)
 
-| Script | Content |
-|---|---|
-| `Fig.1.R` | Method benchmarking figures (comparison to a mapping table, mouse expression and speed tests) and a mosaic heatmap. Internal headings read "Fig. 2/3/5" because they come from the vsgseq2 method paper. |
-| `Fig.2.R` | VSG cluster expression (TPM) across samples. Clusters above 100,000 TPM are shown individually and the rest are pooled as "other". Per-VSG plots for cow and mouse. |
-| `Fig.3.R` | VSG persistence across time points: densities, and champion-length summaries. |
-| `Fig.5.R` | VSG and telomere positions along the assembled chromosomes, by haplotype, with synteny. |
-| `Fig.6.R` | VSG BLAST hits from `vsgs_blast_filtered.txt` against expression (TPM). |
+| Name | In the manuscript | Content |
+|---|---|---|
+| `Fig.1.R` | Unused | Method benchmarking figures (comparison to a mapping table, mouse expression and speed tests) and a mosaic heatmap. Internal headings read "Fig. 2/3/5" because they come from the vsgseq2 method paper. |
+| `Fig.2.R` | Figures 2, 5, 6b, 8a of the manuscript | VSG cluster expression (TPM) across samples. Clusters above 100,000 TPM are shown individually and the rest are pooled as "other". Per-VSG plots for cow and mouse. |
+| `Fig.3.R` | Figures 3 and 4 of the manuscript | VSG persistence across time points: densities, and champion-length summaries. |
+| `Fig.5.R` | Unused | VSG and telomere positions along the assembled chromosomes, by haplotype, with synteny. |
+| `Fig.6.R` | Unused | VSG BLAST hits from `vsgs_blast_filtered.txt` against expression (TPM). |
